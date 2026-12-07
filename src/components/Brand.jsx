@@ -2,7 +2,7 @@ import { Box, styled } from '@mui/material';
 import useSettings from '../hooks/useSettings';
 
 const BRAND_LOGO = '/assets/images/evaanta-logo.png';
-const BRAND_NAME = 'Evaanta';
+const BRAND_NAME = 'evaanta';
 
 const BrandRoot = styled(Box)(() => ({
   display: 'flex',
@@ -14,8 +14,8 @@ const BrandRoot = styled(Box)(() => ({
 const LogoImage = styled('img')(({ mode }) => ({
   display: 'block',
   width: 'auto',
-  maxWidth: mode === 'compact' ? '52px' : '168px',
-  height: mode === 'compact' ? '40px' : '48px',
+  maxWidth: mode === 'compact' ? '56px' : '180px',
+  height: mode === 'compact' ? '40px' : '46px',
   objectFit: 'contain',
 }));
 
