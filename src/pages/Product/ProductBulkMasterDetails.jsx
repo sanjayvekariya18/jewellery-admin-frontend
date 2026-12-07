@@ -285,6 +285,8 @@ const ProductBulkMasterDetails = ({ open, togglePopup, callBack }) => {
               Tip: Download a fresh template first. On the Diamond sheet, Origin must be{" "}
               <strong>Natural</strong> or <strong>Lab</strong> only (use the dropdown), and{" "}
               <strong>carat</strong> is the total carat weight for that line. Example: total 1.00 carat with 10 diamonds → carat <strong>1</strong>, noOfDiamond <strong>10</strong>.
+              {" "}
+              Set <strong>isMultiProduct = N</strong> for finished jewellery that should show on shop-all (e.g. Hoop Earrings). Use <strong>Y</strong> only for Make Your Own settings.
               Open the Instructions sheet in the file for full guidance.
             </p>
             <FileDrop
