@@ -8,8 +8,8 @@ const StyledLoading = styled('div')({
   justifyContent: 'center',
   '& img': {
     width: 'auto',
-    height: '40px',
-    maxWidth: '140px',
+    height: '48px',
+    maxWidth: '180px',
     objectFit: 'contain'
   },
   '& .circleProgress': {
