@@ -7,6 +7,11 @@ import Validators from "../../components/validations/Validator";
 import ReactSelect from "../../components/UI/ReactSelect";
 import FileDrop from "../../components/UI/FileDrop";
 import CommonButton from "../../components/UI/CommonButton";
+import {
+  extractBulkImportErrorState,
+  flattenBulkImportMessages,
+  getBulkImportSheetLabel,
+} from "./bulkImportErrorDisplay";
 
 const ProductBulkMasterDetails = ({ open, togglePopup, callBack }) => {
   const [errorModel, setErrorModel] = useState(false);
@@ -88,23 +93,10 @@ const ProductBulkMasterDetails = ({ open, togglePopup, callBack }) => {
         })
         .catch((error) => {
           // Show bulk validation/duplicate errors only in the existing error modal.
-          if (
-            error.errors &&
-            error.errors.message &&
-            typeof error.errors.message === "object"
-          ) {
-            setErrorState(error.errors.message);
-            setErr("");
-            setErrorModel(true);
-          } else {
-            setErrorState({});
-            setErr(
-              error.errors && error.errors.message
-                ? error.errors.message
-                : "Please check your Excel sheet."
-            );
-            setErrorModel(true);
-          }
+          const parsed = extractBulkImportErrorState(error);
+          setErrorState(parsed.errorState || {});
+          setErr(parsed.err || "");
+          setErrorModel(true);
         })
         .finally(() => {
           setIsLoader(false);
@@ -177,7 +169,7 @@ const ProductBulkMasterDetails = ({ open, togglePopup, callBack }) => {
               <ThemeDialog
                 isOpen={errorModel}
                 onClose={() => setErrorModel(false)}
-                title="Error"
+                title="Import could not be completed"
                 maxWidth="sm"
                 actionBtns={
                   <Button
@@ -193,53 +185,74 @@ const ProductBulkMasterDetails = ({ open, togglePopup, callBack }) => {
                 }
               >
                 <div>
-                  <ul>
-                    {Object.entries(errorState).map(([key, value]) => {
-                      if (Object.keys(value).length > 0) {
-                        return (
-                          <li key={key} style={{ listStyleType: "none", textTransform: "capitalize", border: "1px dashed #000", marginBottom: "10px" }}>
-                            <h2 style={{ borderBottom: "1px dashed #000", padding: "10px 10px 7px", margin: "0px" }}>{key}</h2>
-                            {Object.keys(value).map((errorKey, index) => (
-                              <ul key={index} style={{ paddingLeft: "50px" }}>
-                                {Array.isArray(value[errorKey]) && (
-                                  <li key={index} style={{
-                                    fontSize: "16px",
-                                    fontWeight: "500",
-                                    color: "#D22B2B",
-                                    marginBottom: "6px",
-                                    listStyleType: "square",
-
-                                    textTransform: "capitalize"
-                                  }}>
-                                    <b>Row No:- {errorKey}</b>
-                                  </li>
-                                )}
-                                {Array.isArray(value[errorKey]) ? (
-                                  <ul>
-                                    {value[errorKey].map((error, i) =>
-                                      Object.entries(error).map(([k, v]) => (
-                                        <li key={i} style={{
-                                        }}>
-                                          {k}: {v}
-                                        </li>
-                                      ))
-                                    )}
-                                  </ul>
-                                ) : (
-                                  <li> {value[errorKey]}</li>
-                                )}
-                              </ul>
-                            ))}
-                          </li>
-                        );
-                      } else {
-                        return null;
-                      }
-                    })}
-                  </ul>
-                  <p style={{ fontSize: "18px", fontWeight: "500", color: "#D22B2B" }}>
-                    {err}
+                  <p style={{ marginTop: 0, marginBottom: "14px", color: "#444" }}>
+                    Please fix the issues below in your Excel file and upload again.
                   </p>
+                  {Object.entries(errorState).map(([sheetKey, sheetErrors]) => {
+                    const rowItems = flattenBulkImportMessages(sheetErrors);
+                    if (!rowItems.length) return null;
+                    return (
+                      <div
+                        key={sheetKey}
+                        style={{
+                          border: "1px solid #e5e7eb",
+                          borderRadius: "8px",
+                          marginBottom: "12px",
+                          overflow: "hidden",
+                        }}
+                      >
+                        <h3
+                          style={{
+                            margin: 0,
+                            padding: "10px 12px",
+                            background: "#f8fafc",
+                            borderBottom: "1px solid #e5e7eb",
+                            fontSize: "15px",
+                            fontWeight: 600,
+                            color: "#0f172a",
+                          }}
+                        >
+                          {getBulkImportSheetLabel(sheetKey)}
+                        </h3>
+                        <div style={{ padding: "10px 12px 4px" }}>
+                          {rowItems.map((item, idx) => (
+                            <div key={`${sheetKey}-${item.rowLabel}-${idx}`} style={{ marginBottom: "10px" }}>
+                              <div
+                                style={{
+                                  fontSize: "14px",
+                                  fontWeight: 600,
+                                  color: "#b91c1c",
+                                  marginBottom: "4px",
+                                }}
+                              >
+                                {item.rowLabel}
+                              </div>
+                              <ul style={{ margin: 0, paddingLeft: "18px" }}>
+                                {item.messages.map((message, messageIdx) => (
+                                  <li
+                                    key={`${sheetKey}-${idx}-${messageIdx}`}
+                                    style={{
+                                      fontSize: "14px",
+                                      lineHeight: 1.45,
+                                      color: "#334155",
+                                      marginBottom: "4px",
+                                    }}
+                                  >
+                                    {message}
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    );
+                  })}
+                  {err ? (
+                    <p style={{ fontSize: "15px", fontWeight: 500, color: "#b91c1c", marginBottom: 0 }}>
+                      {typeof err === "string" ? err : "Please check your Excel sheet and try again."}
+                    </p>
+                  ) : null}
                 </div>
               </ThemeDialog>
             </>
