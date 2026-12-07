@@ -8,7 +8,9 @@ const StyledLoading = styled('div')({
   justifyContent: 'center',
   '& img': {
     width: 'auto',
-    height: '25px'
+    height: '40px',
+    maxWidth: '140px',
+    objectFit: 'contain'
   },
   '& .circleProgress': {
     position: 'absolute',
@@ -22,7 +24,7 @@ const Loading = () => {
   return (
     <StyledLoading>
       <Box position="relative">
-        <img src="/assets/images/logo-circle.svg" alt="" />
+        <img src="/assets/images/evaanta-logo.png" alt="Evaanta" />
         <CircularProgress className="circleProgress" />
       </Box>
     </StyledLoading>
