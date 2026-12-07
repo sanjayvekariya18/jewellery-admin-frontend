@@ -274,6 +274,18 @@ const ProductBulkMasterDetails = ({ open, togglePopup, callBack }) => {
                 name="choices-multi-default"
               />
             </div>
+            <p
+              style={{
+                margin: "10px 0 14px",
+                fontSize: "13px",
+                lineHeight: 1.45,
+                color: "#475569",
+              }}
+            >
+              Tip: Download a fresh template first. On the Diamond sheet, Origin must be{" "}
+              <strong>Natural</strong> or <strong>Lab</strong> only (use the dropdown).
+              Open the Instructions sheet in the file for full guidance.
+            </p>
             <FileDrop
               onFileSelected={onFileSelected}
               accept={[
