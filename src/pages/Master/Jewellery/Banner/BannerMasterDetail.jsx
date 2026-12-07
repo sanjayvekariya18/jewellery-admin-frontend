@@ -8,6 +8,8 @@ import { apiConfig } from '../../../../config';
 import Textinput from '../../../../components/UI/TextInput';
 import ThemeSwitch from '../../../../components/UI/ThemeSwitch';
 import ImgUploadBoxInput from '../../../../components/UI/ImgUploadBoxInput';
+import { GENERIC_BANNER_UPLOAD_GUIDE } from '../../../../constants/bannerSizeGuide';
+
 const BannerMasterDetail = ({ open, togglePopup, userData, callBack }) => {
   const [isLoader, setIsLoader] = useState(false);
   const initialValues = {
@@ -152,6 +154,25 @@ const BannerMasterDetail = ({ open, togglePopup, userData, callBack }) => {
           />
           <div style={{ display: "flex" }}>
             <label className="label-class" style={{ marginTop: "8px" }}>Image</label>
+          </div>
+          <div
+            style={{
+              marginBottom: "10px",
+              padding: "10px 12px",
+              background: "#f7f7f7",
+              border: "1px solid #e5e5e5",
+              borderRadius: "6px",
+              fontSize: "13px",
+              lineHeight: "1.45",
+              color: "#555",
+            }}
+          >
+            <strong style={{ display: "block", marginBottom: "4px", color: "#222" }}>
+              {GENERIC_BANNER_UPLOAD_GUIDE.title}
+            </strong>
+            {GENERIC_BANNER_UPLOAD_GUIDE.lines.map((line) => (
+              <div key={line}>• {line}</div>
+            ))}
           </div>
           <div>
             <ImgUploadBoxInput
