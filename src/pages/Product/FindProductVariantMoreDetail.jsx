@@ -72,13 +72,19 @@ const FindProductVariantMoreDetail = () => {
   const handleOnClick = () => {
     navigate(-1);
   };
-  // Calculate total carat and total price for diamonds
+  // Carat on the diamond record is per-stone; qty is on the link.
   const totalDiamondCarat = (
-    productData?.VariantSkuDiamondLinks?.reduce((acc, diamond) => acc + diamond.ProductVariantDiamond.carat, 0) || 0
+    productData?.VariantSkuDiamondLinks?.reduce(
+      (acc, diamond) => acc + (Number(diamond.ProductVariantDiamond?.carat) || 0) * (Number(diamond.noOfDiamond) || 0),
+      0
+    ) || 0
   ).toFixed(2);
 
   const totalDiamondPrice = (
-    productData?.VariantSkuDiamondLinks?.reduce((acc, diamond) => acc + diamond.ProductVariantDiamond.price, 0) || 0
+    productData?.VariantSkuDiamondLinks?.reduce(
+      (acc, diamond) => acc + (Number(diamond.ProductVariantDiamond?.price) || 0) * (Number(diamond.noOfDiamond) || 0),
+      0
+    ) || 0
   );
 
   // Calculate total carat and total price for gemstones
