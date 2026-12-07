@@ -13,6 +13,7 @@ import { API, HELPER } from "../../../../../../services";
 import { apiConfig } from "../../../../../../config";
 import AddPinDialog from "./partials/AddPinDialog";
 import PinProductList from "./partials/PinProductList";
+import { LOOKBOOK_IMAGE_GUIDE } from "../../../../../../constants/bannerSizeGuide";
 import _ from "lodash";
 
 const rules = {
@@ -247,6 +248,22 @@ export default function ProductSettings({ callback, homeProduct }) {
                             <div style={{ display: "flex" }}>
                                 <div>
                                     <label className="label-class">Main Image</label>
+                                    <div
+                                        style={{
+                                            marginBottom: "8px",
+                                            padding: "8px 10px",
+                                            background: "#f7f7f7",
+                                            border: "1px solid #e5e5e5",
+                                            borderRadius: "6px",
+                                            fontSize: "12px",
+                                            lineHeight: 1.4,
+                                            color: "#555",
+                                            maxWidth: "260px",
+                                        }}
+                                    >
+                                        Recommended: <strong>{LOOKBOOK_IMAGE_GUIDE.recommended}</strong>
+                                        <div>{LOOKBOOK_IMAGE_GUIDE.aspect}. {LOOKBOOK_IMAGE_GUIDE.notes}</div>
+                                    </div>
                                     <ImgUploadBoxInput
                                         name="main_img"
                                         onChange={onChange}

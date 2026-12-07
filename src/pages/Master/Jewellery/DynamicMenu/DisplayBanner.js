@@ -6,6 +6,7 @@ import { API, HELPER } from '../../../../services';
 import PaginationTable, { usePaginationTable } from '../../../../components/UI/Pagination/PaginationTable';
 import ThemeDialog from '../../../../components/UI/Dialog/ThemeDialog';
 import error400cover from "../../../../assets/no-data-found-page.png";
+import { formatHomeBannerPositionLabel, getHomeBannerSlotGuide } from '../../../../constants/bannerSizeGuide';
 
 
 const DisplayBanner = ({ open, togglePopup, callBack, linkUp }) => {
@@ -156,6 +157,8 @@ const DisplayBanner = ({ open, togglePopup, callBack, linkUp }) => {
 
     document.title = "Banner Page List ";
 
+    const slotGuide = getHomeBannerSlotGuide(linkUp?.position);
+
     return (
         <ThemeDialog
             title={"Banner Modal"}
@@ -174,6 +177,24 @@ const DisplayBanner = ({ open, togglePopup, callBack, linkUp }) => {
                 </Box>
             }
         >
+            {slotGuide && (
+                <Box
+                    sx={{
+                        mb: 2,
+                        p: 1.5,
+                        bgcolor: "#f7f7f7",
+                        border: "1px solid #e5e5e5",
+                        borderRadius: "6px",
+                    }}
+                >
+                    <Typography variant="subtitle2" sx={{ color: "#222", mb: 0.5 }}>
+                        {formatHomeBannerPositionLabel(linkUp?.position)} — recommended upload
+                    </Typography>
+                    <Typography variant="body2" sx={{ color: "#555" }}>
+                        <strong>{slotGuide.recommended}</strong> ({slotGuide.aspect}). {slotGuide.notes} Exact size is not required; keep the subject centered.
+                    </Typography>
+                </Box>
+            )}
             <div style={{ display: "flex", justifyContent: "flex-end" }}>
                 
                     <Button

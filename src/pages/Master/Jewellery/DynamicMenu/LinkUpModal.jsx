@@ -10,6 +10,12 @@ import { Box, Button, Icon, IconButton, } from "@mui/material";
 import ThemeDialog from "../../../../components/UI/Dialog/ThemeDialog";
 import DisplayBanner from "./DisplayBanner";
 import DisplaySlider from "./DisplaySlider";
+import {
+    formatHomeBannerPositionLabel,
+    getHomeBannerSlotGuide,
+} from "../../../../constants/bannerSizeGuide";
+
+const isHomeMenu = (menuId) => menuId === "" || menuId === null || menuId === undefined;
 
 const LinkUpModal = ({ open, togglePopup, menuId }) => {
     const [selectedLinkId, setSelectedLinkId] = useState("");
@@ -41,6 +47,7 @@ const LinkUpModal = ({ open, togglePopup, menuId }) => {
     // Columns Define
     const COLUMNS = [
         { title: "Position" },
+        { title: "Recommended Size" },
         { title: "Type" },
         { title: "Banner Image" },
         { title: "Slider Name" },
@@ -109,10 +116,25 @@ const LinkUpModal = ({ open, togglePopup, menuId }) => {
 
     const rows = useMemo(() => {
         return state.data.map((item) => {
+            const slotGuide = isHomeMenu(menuId) ? getHomeBannerSlotGuide(item.position) : null;
             return {
                 item: item,
                 columns: [
-                    <span>{item.position}</span>,
+                    <span>
+                        {isHomeMenu(menuId)
+                            ? formatHomeBannerPositionLabel(item.position)
+                            : item.position}
+                    </span>,
+                    <span style={{ fontSize: "12px", lineHeight: 1.4, color: "#555" }}>
+                        {slotGuide ? (
+                            <>
+                                <strong style={{ color: "#222" }}>{slotGuide.recommended}</strong>
+                                <div>{slotGuide.aspect}</div>
+                            </>
+                        ) : (
+                            "—"
+                        )}
+                    </span>,
                     <span>{item.type}</span>,
                     <span>
                         {
@@ -178,7 +200,7 @@ const LinkUpModal = ({ open, togglePopup, menuId }) => {
                 ],
             };
         });
-    }, [state.data]);
+    }, [state.data, menuId]);
 
     document.title = "Link Up Page List ";
     return (
