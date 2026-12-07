@@ -283,7 +283,8 @@ const ProductBulkMasterDetails = ({ open, togglePopup, callBack }) => {
               }}
             >
               Tip: Download a fresh template first. On the Diamond sheet, Origin must be{" "}
-              <strong>Natural</strong> or <strong>Lab</strong> only (use the dropdown).
+              <strong>Natural</strong> or <strong>Lab</strong> only (use the dropdown), and{" "}
+              <strong>carat</strong> is the size of each diamond (not total CTW). Example: 1.00 ctw with 10 diamonds → carat <strong>0.1</strong>, noOfDiamond <strong>10</strong>.
               Open the Instructions sheet in the file for full guidance.
             </p>
             <FileDrop
