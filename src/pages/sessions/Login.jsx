@@ -126,7 +126,7 @@ const JwtLogin = () => {
                           fontSize: "26px",
                         }}
                       >
-                        Jewellery ! 👋
+                        Evaanta ! 👋
                       </h2>
                     </div>
                     <form>
